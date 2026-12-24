@@ -1,6 +1,7 @@
-
 from typing import TypedDict
 import time
+
+from qdrant_client import models
 
 from langgraph.graph import (
     StateGraph,
@@ -16,11 +17,34 @@ from .policy import authorize_intent
 from .mcp_client import call_mcp_tool
 from .logging_config import get_logger
 from .monitoring import record_question
-from .documents import list_documents
+from .documents import list_documents, can_read
 from .config import DOC_ID, DOC_REVISION
 
 
 logger = get_logger("agent")
+
+
+# Le tableau des questions de test ne doit pas servir de preuve.
+TEST_ELEMENT_IDS = ["page_0007_table_02"] + [
+    f"page_0007_table_02_row_{number:03d}" for number in range(2, 14)
+]
+
+HIDE_TEST_TABLE = models.Filter(
+    must_not=[
+        models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="document_id",
+                    match=models.MatchValue(value=DOC_ID),
+                ),
+                models.FieldCondition(
+                    key="element_id",
+                    match=models.MatchAny(any=TEST_ELEMENT_IDS),
+                ),
+            ]
+        )
+    ]
+)
 
 
 class MaintiDocState(TypedDict, total=False):
@@ -128,18 +152,27 @@ def analyze_question(state):
 
 
 def retrieve_node(state):
-    registered_documents = list_documents(active_only=True)
+    role = state.get("role", "viewer")
 
-    # Conserver le manuel SAN principal et ajouter les documents actifs.
-    allowed_documents = {(DOC_ID, DOC_REVISION)}
-    allowed_documents.update(
+    # Le manuel SAN principal et les documents actifs.
+    candidates = {(DOC_ID, DOC_REVISION)}
+    candidates.update(
         (doc["document_id"], doc["revision"])
-        for doc in registered_documents
+        for doc in list_documents(active_only=True)
     )
+
+    # On ne garde que les documents autorisés pour ce rôle.
+    allowed_documents = sorted(
+        item for item in candidates if can_read(item[0], role)
+    )
+
+    if not allowed_documents:
+        return {"retrieval": {}}
 
     result = hybrid_retrieve(
         state["query"],
-        documents=sorted(allowed_documents),
+        documents=allowed_documents,
+        text_filter=HIDE_TEST_TABLE,
     )
 
     return {

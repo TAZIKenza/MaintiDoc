@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 from urllib.error import URLError
@@ -90,5 +91,7 @@ def check_services() -> dict:
     return {
         "qdrant": _check_url(QDRANT_URL, "/healthz"),
         "ollama": _check_url(OLLAMA_URL, "/api/tags"),
-        "mlflow": _check_url("http://localhost:5000", "/health"),
+        "mlflow": _check_url(
+            os.getenv("MLFLOW_URL", "http://localhost:5000"), "/health"
+        ),
     }

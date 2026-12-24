@@ -24,6 +24,7 @@ services:
       CLIP_MODEL: "sentence-transformers/clip-ViT-B-32"
       RERANKER_MODEL: "${DOCKER_RERANKER_MODEL:-BAAI/bge-reranker-v2-m3}"
       OLLAMA_URL: "http://host.docker.internal:11434"
+      MLFLOW_URL: "http://mlflow:5000"
       OLLAMA_MODEL: "qwen3-vl:2b-instruct"
       DOC_ID: "SAN-MAN-001"
       DOC_REVISION: "1.1"

@@ -119,3 +119,45 @@ def set_document_status(document_id, status):
 
         if cursor.rowcount == 0:
             raise ValueError("Document introuvable.")
+
+
+def _init_roles_table(db):
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS document_roles (
+            document_id TEXT NOT NULL,
+            role TEXT NOT NULL,
+            PRIMARY KEY (document_id, role)
+        )
+    """)
+
+
+def set_document_roles(document_id, roles):
+    """Choisit qui peut lire un document. L'administrateur lit toujours."""
+    if not set(roles) <= {"admin", "technician", "viewer"}:
+        raise ValueError("Rôle invalide.")
+
+    with _connect() as db:
+        _init_roles_table(db)
+        db.execute(
+            "DELETE FROM document_roles WHERE document_id = ?", (document_id,)
+        )
+        db.executemany(
+            "INSERT INTO document_roles VALUES (?, ?)",
+            [(document_id, role) for role in set(roles) | {"admin"}],
+        )
+
+
+def get_document_roles(document_id):
+    with _connect() as db:
+        _init_roles_table(db)
+        rows = db.execute(
+            "SELECT role FROM document_roles WHERE document_id = ?",
+            (document_id,),
+        ).fetchall()
+
+    # Aucune règle enregistrée : tout le monde peut lire.
+    return {row["role"] for row in rows} or {"admin", "technician", "viewer"}
+
+
+def can_read(document_id, role):
+    return role == "admin" or role in get_document_roles(document_id)

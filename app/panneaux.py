@@ -1,6 +1,11 @@
 import streamlit as st
 
-from maintidoc.config import ROOT_DIR
+from maintidoc.config import DOC_ID, ROOT_DIR
+from maintidoc.documents import (
+    get_document_roles,
+    list_documents,
+    set_document_roles,
+)
 from maintidoc.logging_config import get_logger
 from maintidoc.ocr import lire_notes, valider_note
 from maintidoc.tickets import decider_ticket, lister_en_attente
@@ -65,7 +70,31 @@ def panneau_ocr():
                 st.rerun()
 
 
+def panneau_droits():
+    with st.expander("Droits de lecture des documents"):
+        noms = {DOC_ID: "Manuel SAN principal"}
+        noms.update(
+            (doc["document_id"], doc["filename"])
+            for doc in list_documents(active_only=True)
+        )
+
+        document_id = st.selectbox(
+            "Document", list(noms), format_func=noms.get
+        )
+        roles = st.multiselect(
+            "Qui peut lire ? (l'administrateur lit toujours)",
+            ["technician", "viewer"],
+            default=sorted(get_document_roles(document_id) - {"admin"}),
+            key=f"roles_{document_id}",
+        )
+
+        if st.button("Enregistrer les droits"):
+            set_document_roles(document_id, roles)
+            st.success("Droits enregistrés.")
+
+
 def afficher_panneaux(role):
     if role == "admin":
         panneau_tickets(role)
         panneau_ocr()
+        panneau_droits()
