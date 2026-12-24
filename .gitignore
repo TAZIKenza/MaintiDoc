@@ -1,0 +1,59 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Sauvegardes locales
+backups/
+_backups/
+
+# Stockage vectoriel local
+qdrant_storage/
+qdrant_storage_audit/
+
+# Donnees generees localement
+data/extracted/*
+data/processed/*
+
+# Bases de donnees locales
+*.sqlite
+*.sqlite3
+
+# Journaux
+*.log
+logs/
+
+# Mod�le de reranking fine-tun�
+models/reranker-finetuned/
+
+# Modeles locaux et artefacts MLflow
+models/
+mlruns/
+
+# Documents PDF locaux et uploads
+data/raw/
+data/uploads/
+
+
+# Artefacts locaux non publies
+mlflow/
+notebooks/
+scripts/__pycache__/
+*.pyc
+*.backup*
+test_temps.py
+
+# Ancienne sauvegarde des annotations
+data/reranker/annotations.before_provenance_fix.jsonl
+
+# Fichiers temporaires et metadonnees generes
+*.bak_*
+*.tmp
+*.egg-info/
+reports/*before*

@@ -1,0 +1,67 @@
+﻿
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    container_name: maintidoc-qdrant-compose
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - maintidoc_qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  app:
+    image: maintidoc-app:1.0
+    container_name: maintidoc-web
+    ports:
+      - "8501:8501"
+    environment:
+      QDRANT_URL: "http://qdrant:6333"
+      TEXT_COLLECTION: "maintidoc_text"
+      IMAGE_COLLECTION: "maintidoc_images"
+      TEXT_EMBED_MODEL: "BAAI/bge-m3"
+      CLIP_MODEL: "sentence-transformers/clip-ViT-B-32"
+      RERANKER_MODEL: "/app/models/reranker-finetuned"
+      OLLAMA_URL: "http://host.docker.internal:11434"
+      OLLAMA_MODEL: "qwen3-vl:2b-instruct"
+      DOC_ID: "SAN-MAN-001"
+      DOC_REVISION: "1.1"
+      BATCH_SIZE: "16"
+      TOP_K_TEXT: "6"
+      TOP_K_IMAGES: "5"
+      TOP_K_PAGES: "5"
+      MAINTIDOC_LOG_LEVEL: "INFO"
+    volumes:
+      - ./data/processed:/app/data/processed
+      - ./logs:/app/logs
+      - ./models/reranker-finetuned:/app/models/reranker-finetuned:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  mlflow:
+    image: maintidoc-app:1.0
+    container_name: maintidoc-mlflow
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --serve-artifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow:/mlflow
+    restart: unless-stopped
+
+volumes:
+  maintidoc_qdrant_data:
+    external: true

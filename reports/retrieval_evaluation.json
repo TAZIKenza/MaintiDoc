@@ -1,0 +1,1249 @@
+{
+  "generated_at": "2026-12-23T10:40:07.338017+00:00",
+  "document_id": "SAN-MAN-001",
+  "revision": "1.1",
+  "method": "hybrid_retrieval_rrf",
+  "parameters": {
+    "top_text": 10,
+    "top_images": 5,
+    "top_pages": 10,
+    "rrf_k": 60
+  },
+  "excluded_element_ids": [
+    "page_0007_table_02",
+    "page_0007_table_02_row_002",
+    "page_0007_table_02_row_003",
+    "page_0007_table_02_row_004",
+    "page_0007_table_02_row_005",
+    "page_0007_table_02_row_006",
+    "page_0007_table_02_row_007",
+    "page_0007_table_02_row_008",
+    "page_0007_table_02_row_009",
+    "page_0007_table_02_row_010",
+    "page_0007_table_02_row_011",
+    "page_0007_table_02_row_012",
+    "page_0007_table_02_row_013"
+  ],
+  "number_of_questions": 24,
+  "summary_macro_average": {
+    "precision@1": 0.75,
+    "precision@3": 0.375,
+    "precision@5": 0.225,
+    "recall@1": 0.6875,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.8680555555555556,
+    "mrr@10": 0.8680555555555556,
+    "ndcg@5": 0.8989320648752281
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "question": "Pourquoi l'infrastructure SAN utilise-t-elle deux fabrics FC indépendantes ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q02",
+      "question": "À quel niveau du réseau intervient le zoning Fibre Channel ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q03",
+      "question": "Quel est le rôle du mécanisme MPIO dans cette infrastructure ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "Que rapporte l'historique concernant le disque B03 ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 0.9197207891481876
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "Que signifie une alerte AL-01 sur l'installation SAN ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q06",
+      "question": "Peut-on établir un diagnostic certain à partir de la seule couleur d'un voyant ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q07",
+      "question": "Quelles vérifications faut-il effectuer avant de créer un ticket de maintenance ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q08",
+      "question": "Qui doit autoriser la création d'un ticket de maintenance ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q09",
+      "question": "Quelle démarche non intrusive suivre lorsqu'un chemin Fibre Channel est perdu ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q10",
+      "question": "MaintiDoc est-il autorisé à déclencher un basculement ou une reconfiguration SAN ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          8
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q11",
+      "question": "Quelle alerte indique une capacité disponible insuffisante ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q12",
+      "question": "Quels champs sont renseignés dans l'exemple de ticket associé à l'alerte AL-01 sur la fabric A ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          7
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q13",
+      "question": "Quels elements faut-il verifier avant toute action qui modifie l'environnement SAN ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          2
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q14",
+      "question": "Le manuel precise-t-il un niveau RAID pour le groupe de disques ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q15",
+      "question": "Quelles verifications sont prevues lorsqu'un disque est en pre-alerte ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q16",
+      "question": "Pourquoi une LED de disque ne suffit-elle pas a evaluer le risque ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q17",
+      "question": "Quelle difference existe entre les alarmes AL-01 et AL-02 ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q18",
+      "question": "Quelle conduite tenir lorsque l'alarme AL-03 est signalee ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q19",
+      "question": "Quelles informations faut-il demander face a une simple photo d'un voyant orange ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q20",
+      "question": "Dans quelles situations le diagnostic automatise doit-il etre arrete et transmis a un technicien habilite ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q21",
+      "question": "Quelles operations MaintiDoc peut-il effectuer avant l'approbation humaine ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          1
+        ],
+        [
+          "SAN-MAN-001",
+          8
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "Q22",
+      "question": "Que rapporte l'incident INC-125 concernant le volume VOL-DB ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          7
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.3333333333333333,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      }
+    },
+    {
+      "id": "Q23",
+      "question": "Quelle observation est associee a l'incident INC-130 ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          7
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          9
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q24",
+      "question": "Quelles preuves sont indiquees dans l'exemple de ticket AL-01 sur fabric A ?",
+      "relevant_pages": [
+        [
+          "SAN-MAN-001",
+          7
+        ]
+      ],
+      "retrieved_pages": [
+        [
+          "SAN-MAN-001",
+          5
+        ],
+        [
+          "SAN-MAN-001",
+          7
+        ],
+        [
+          "SAN-MAN-001",
+          4
+        ],
+        [
+          "SAN-MAN-001",
+          2
+        ],
+        [
+          "SAN-MAN-001",
+          6
+        ],
+        [
+          "SAN-MAN-001",
+          3
+        ]
+      ],
+      "metrics": {
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    }
+  ]
+}

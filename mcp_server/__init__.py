@@ -1,0 +1,1 @@
+"""MaintiDoc MCP package."""

@@ -1,0 +1,46 @@
+﻿# Environnement local et secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE et outils
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Sauvegardes
+backups/
+_backups/
+*.bak
+*.bak_*
+
+# Modèles locaux volumineux
+models/
+
+# Données et bases locales
+data/
+qdrant_storage/
+qdrant_storage_audit/
+
+# Journaux et rapports
+logs/
+reports/
+
+# Environnements et artefacts
+checkpoints/
+notebooks/
+tests/
+scripts/
+
+# Git
+.git/
+.gitignore
+
+# Fichiers temporaires
+*.tmp

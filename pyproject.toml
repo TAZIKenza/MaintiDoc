@@ -1,0 +1,56 @@
+[project]
+name = "maintidoc"
+version = "0.1.0"
+description = "Assistant documentaire multimodal SAN"
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+    "pymupdf>=1.24",
+    "pillow>=10",
+    "numpy>=1.26",
+    "qdrant-client>=1.12,<1.13",
+    "sentence-transformers>=3.3",
+    "ollama>=0.4",
+    "langgraph>=0.2",
+    "mcp<2",
+    "streamlit>=1.40",
+    "python-dotenv>=1",
+    "pytest>=8",
+    "pandas>=3.1.1",
+    "tabulate>=0.10.0",
+    "matplotlib>=3.11.2",
+    "ipython>=9.19.1",
+    "llama-index-core>=0.14.26",
+    "llama-index-embeddings-huggingface>=0.9.0",
+    "langchain-core>=0.2",
+    "rapidocr-onnxruntime",
+    "argon2-cffi>=25.1.0",
+    "datasets>=5.2.0",
+    "accelerate>=1.1.0",
+    "mlflow>=3.0,<4.0",
+    "python-telegram-bot>=21,<23",
+    "discord-py>=2.4,<3",
+]
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    "backups",
+    "_backups",
+    ".venv",
+    ".pytest_cache",
+    "__pycache__"
+]

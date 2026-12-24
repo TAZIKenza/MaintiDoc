@@ -1,0 +1,1710 @@
+{
+  "generated_at": "2026-12-20T23:52:22.594678+00:00",
+  "document_id": "SAN-MAN-001",
+  "revision": "1.1",
+  "number_of_questions": 12,
+  "parameters": {
+    "top_text": 10,
+    "top_images": 5,
+    "top_pages": 5,
+    "rrf_k": 60
+  },
+  "weights": {
+    "baseline_1_1": {
+      "text": 1.0,
+      "image": 1.0
+    },
+    "text_1_5_image_1": {
+      "text": 1.5,
+      "image": 1.0
+    },
+    "text_2_image_1": {
+      "text": 2.0,
+      "image": 1.0
+    },
+    "text_3_image_1": {
+      "text": 3.0,
+      "image": 1.0
+    }
+  },
+  "summary_macro_average": {
+    "baseline_1_1": {
+      "precision@1": 0.75,
+      "precision@3": 0.3055555555555555,
+      "precision@5": 0.23333333333333334,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.7916666666666666,
+      "recall@5": 1.0,
+      "mrr@5": 0.8194444444444444
+    },
+    "text_1_5_image_1": {
+      "precision@1": 0.75,
+      "precision@3": 0.3333333333333333,
+      "precision@5": 0.23333333333333334,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.8333333333333334,
+      "recall@5": 1.0,
+      "mrr@5": 0.8194444444444444
+    },
+    "text_2_image_1": {
+      "precision@1": 0.75,
+      "precision@3": 0.3333333333333333,
+      "precision@5": 0.23333333333333334,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.8333333333333334,
+      "recall@5": 1.0,
+      "mrr@5": 0.8194444444444444
+    },
+    "text_3_image_1": {
+      "precision@1": 0.75,
+      "precision@3": 0.3611111111111111,
+      "precision@5": 0.23333333333333334,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.9166666666666666,
+      "recall@5": 1.0,
+      "mrr@5": 0.8263888888888888
+    }
+  },
+  "results": {
+    "baseline_1_1": [
+      {
+        "id": "Q01",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q02",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q03",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q04",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 0.5,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q05",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      },
+      {
+        "id": "Q06",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q07",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q08",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q09",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q10",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q11",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "Q12",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      }
+    ],
+    "text_1_5_image_1": [
+      {
+        "id": "Q01",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q02",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q03",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q04",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q05",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      },
+      {
+        "id": "Q06",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q07",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q08",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q09",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q10",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q11",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "Q12",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      }
+    ],
+    "text_2_image_1": [
+      {
+        "id": "Q01",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q02",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q03",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q04",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q05",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      },
+      {
+        "id": "Q06",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q07",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q08",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q09",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q10",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q11",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "Q12",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      }
+    ],
+    "text_3_image_1": [
+      {
+        "id": "Q01",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q02",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q03",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q04",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 0.5,
+          "precision@3": 0.6666666666666666,
+          "recall@3": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q05",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "Q06",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q07",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q08",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q09",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            3
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            9
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q10",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            1
+          ]
+        ],
+        "metrics": {
+          "precision@1": 1.0,
+          "recall@1": 1.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 1.0
+        }
+      },
+      {
+        "id": "Q11",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            4
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            3
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.3333333333333333,
+          "recall@3": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "Q12",
+        "retrieved_pages": [
+          [
+            "SAN-MAN-001",
+            5
+          ],
+          [
+            "SAN-MAN-001",
+            2
+          ],
+          [
+            "SAN-MAN-001",
+            6
+          ],
+          [
+            "SAN-MAN-001",
+            7
+          ],
+          [
+            "SAN-MAN-001",
+            4
+          ]
+        ],
+        "metrics": {
+          "precision@1": 0.0,
+          "recall@1": 0.0,
+          "precision@3": 0.0,
+          "recall@3": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0,
+          "mrr@5": 0.25
+        }
+      }
+    ]
+  }
+}
