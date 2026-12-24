@@ -11,6 +11,7 @@ services:
     restart: unless-stopped
 
   app:
+    build: .
     image: maintidoc-app:1.0
     container_name: maintidoc-web
     ports:
@@ -21,7 +22,7 @@ services:
       IMAGE_COLLECTION: "maintidoc_images"
       TEXT_EMBED_MODEL: "BAAI/bge-m3"
       CLIP_MODEL: "sentence-transformers/clip-ViT-B-32"
-      RERANKER_MODEL: "/app/models/reranker-finetuned"
+      RERANKER_MODEL: "${DOCKER_RERANKER_MODEL:-BAAI/bge-reranker-v2-m3}"
       OLLAMA_URL: "http://host.docker.internal:11434"
       OLLAMA_MODEL: "qwen3-vl:2b-instruct"
       DOC_ID: "SAN-MAN-001"
@@ -35,6 +36,7 @@ services:
       - ./data/processed:/app/data/processed
       - ./logs:/app/logs
       - ./models/reranker-finetuned:/app/models/reranker-finetuned:ro
+      - ./data/extracted:/app/data/extracted
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -64,4 +66,4 @@ services:
 
 volumes:
   maintidoc_qdrant_data:
-    external: true
+    name: maintidoc_qdrant_data

@@ -1,4 +1,4 @@
-﻿import json
+import json
 import re
 
 from ollama import Client
@@ -166,10 +166,10 @@ def build_historical_answer(question, evidence):
 
     historical_markers = (
         "historique",
-        "ant?c?dent",
+        "antécédent",
         "antecedent",
         "que rapporte",
-        "d?j?",
+        "déjà",
         "deja",
         "ticket",
         "intervention",
@@ -310,7 +310,7 @@ def answer_from_evidence(
             )
         }
 
-    # R?ponse d?terministe si un ant?c?dent explicite est retrouv?.
+    # Réponse déterministe si un antécédent explicite est retrouvé.
     historical_answer = build_historical_answer(question, evidence)
 
     if historical_answer is not None:

@@ -165,7 +165,7 @@ def ingest(
     if extracted_dir is None:
         if document_id != DOC_ID or revision != DOC_REVISION:
             raise ValueError(
-                "Un dossier d'extraction d?di? est obligatoire "
+                "Un dossier d'extraction dédié est obligatoire "
                 "pour un nouveau document."
             )
         output_dir = EXTRACTED_DIR
@@ -197,6 +197,14 @@ def ingest(
 
     table_row_documents = build_table_row_documents(tables)
     text_documents.extend(table_row_documents)
+        # Notes OCR : seulement celles vérifiées par un humain.
+    text_documents.extend(
+        note
+        for note in load_json("ocr_notes.json", output_dir)
+        if note.get("human_verified")
+        and note.get("document_id") == document_id
+        and note.get("revision") == revision
+    )
 
     if not text_documents:
         raise ValueError(
@@ -219,7 +227,7 @@ def ingest(
 
     if document_id != expected_document_id:
         raise ValueError(
-            "L'identifiant du document ne correspond pas ? la configuration active."
+            "L'identifiant du document ne correspond pas à la configuration active."
         )
 
     # Validation de la révision documentaire.

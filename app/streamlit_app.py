@@ -6,6 +6,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 from maintidoc.agent import ask
 from maintidoc.auth import (
@@ -18,6 +19,8 @@ from maintidoc.monitoring import get_metrics, check_services
 from uuid import uuid4
 from maintidoc.documents import list_documents, register_document
 from maintidoc.ingestion import ingest
+from maintidoc.tickets import preparer_brouillon
+from panneaux import afficher_panneaux
 
 
 logger = get_logger("streamlit")
@@ -91,7 +94,7 @@ if not st.session_state.authenticated:
             logger.error("Authentication attempt failed.")
             st.error(
                 "Une erreur technique est survenue. "
-                "Veuillez r?essayer."
+                "Veuillez réessayer."
             )
             st.stop()
 
@@ -139,14 +142,14 @@ role_labels = {
 current_role = st.session_state.get("auth_role", "viewer")
 
 st.sidebar.caption(
-    "R?le : " + role_labels.get(current_role, "Non reconnu")
+    "Rôle : " + role_labels.get(current_role, "Non reconnu")
 )
 
 if current_role == "admin":
 
     with st.sidebar.expander("Gestion des comptes"):
 
-        st.caption("Cr?er un nouveau compte utilisateur.")
+        st.caption("Créer un nouveau compte utilisateur.")
 
         with st.form("create_user_form", clear_on_submit=True):
 
@@ -163,7 +166,7 @@ if current_role == "admin":
             )
 
             new_role = st.selectbox(
-                "R?le",
+                "Rôle",
                 options=["admin", "technician", "viewer"],
                 format_func=lambda role: {
                     "admin": "Administrateur",
@@ -174,7 +177,7 @@ if current_role == "admin":
             )
 
             create_submitted = st.form_submit_button(
-                "Cr?er le compte",
+                "Créer le compte",
                 use_container_width=True,
             )
 
@@ -189,7 +192,7 @@ if current_role == "admin":
                 )
 
                 st.success(
-                    f"Le compte ? {new_username.strip()} ? a ?t? cr??."
+                    f"Le compte « {new_username.strip()} » a été créé."
                 )
 
             except ValueError as error:
@@ -197,14 +200,14 @@ if current_role == "admin":
 
             except PermissionError:
                 st.error(
-                    "Vous n'?tes pas autoris? ? cr?er des comptes."
+                    "Vous n'êtes pas autorisé à créer des comptes."
                 )
 
             except Exception:
                 logger.error("Account creation failed.")
                 st.error(
                     "Une erreur technique est survenue "
-                    "lors de la cr?ation du compte."
+                    "lors de la création du compte."
                 )
 
 
@@ -235,15 +238,15 @@ if current_role == "admin":
                 f'{metrics["average_latency_seconds"]:.2f} s',
             )
             col2.metric(
-                "Taux de r?ussite",
+                "Taux de réussite",
                 f'{metrics["success_rate"]:.1f} %',
             )
 
-            st.caption("?tat des services")
+            st.caption("État des services")
 
             for service_name, service in services.items():
                 status_label = (
-                    "Op?rationnel"
+                    "Opérationnel"
                     if service["status"] == "healthy"
                     else "Indisponible"
                 )
@@ -256,7 +259,7 @@ if current_role == "admin":
         else:
             st.caption(
                 "Cliquez sur Actualiser pour consulter "
-                "les m?triques et la sant? des services."
+                "les métriques et la santé des services."
             )
 
 if st.sidebar.button(
@@ -297,12 +300,12 @@ if current_role == "admin":
         with st.form("document_upload_form", clear_on_submit=True):
 
             uploaded_file = st.file_uploader(
-                "S?lectionner un fichier PDF",
+                "Sélectionner un fichier PDF",
                 type=["pdf"],
             )
 
             revision = st.text_input(
-                "R?vision du document",
+                "Révision du document",
                 value="1.0",
                 max_chars=30,
             )
@@ -315,13 +318,13 @@ if current_role == "admin":
         if upload_submitted:
 
             if uploaded_file is None:
-                st.error("Veuillez s?lectionner un fichier PDF.")
+                st.error("Veuillez sélectionner un fichier PDF.")
 
             elif not revision.strip():
-                st.error("La r?vision est obligatoire.")
+                st.error("La révision est obligatoire.")
 
             elif not uploaded_file.getvalue().startswith(b"%PDF-"):
-                st.error("Le fichier s?lectionn? n'est pas un PDF valide.")
+                st.error("Le fichier sélectionné n'est pas un PDF valide.")
 
             else:
                 document_id = f"DOC-{uuid4().hex[:12].upper()}"
@@ -362,7 +365,7 @@ if current_role == "admin":
                     )
 
                     st.success(
-                        f"Document {document_id} import? et index? avec succ?s."
+                        f"Document {document_id} importé et indexé avec succès."
                     )
                     st.json(result)
                     st.rerun()
@@ -370,12 +373,12 @@ if current_role == "admin":
                 except Exception:
                     logger.exception("Document upload or ingestion failed.")
                     st.error(
-                        "L'import ou l'indexation a ?chou?. "
-                        "Le document n'a pas ?t? ajout? au registre actif. "
+                        "L'import ou l'indexation a échoué. "
+                        "Le document n'a pas été ajouté au registre actif. "
                         "Consultez les journaux pour le diagnostic."
                     )
 
-    st.subheader("Documents enregistr?s")
+    st.subheader("Documents enregistrés")
 
     try:
         registered_documents = list_documents(active_only=True)
@@ -386,8 +389,8 @@ if current_role == "admin":
                     {
                         "Identifiant": doc["document_id"],
                         "Nom": doc["filename"],
-                        "R?vision": doc["revision"],
-                        "Import? par": doc["uploaded_by"],
+                        "Révision": doc["revision"],
+                        "Importé par": doc["uploaded_by"],
                         "Date": doc["created_at"],
                     }
                     for doc in registered_documents
@@ -396,13 +399,44 @@ if current_role == "admin":
                 hide_index=True,
             )
         else:
-            st.info("Aucun document suppl?mentaire enregistr?.")
+            st.info("Aucun document supplémentaire enregistré.")
 
     except Exception:
         logger.exception("Unable to list registered documents.")
         st.error("Impossible de consulter le registre des documents.")
 
+if current_role in {"admin", "technician"}:
 
+    with st.expander("Préparer un brouillon de ticket"):
+
+        with st.form("ticket_form"):
+            equipement = st.text_input("Équipement (ex. Disk-B03)", max_chars=100)
+            titre = st.text_input("Titre", max_chars=180)
+            description = st.text_area("Description du problème", max_chars=4000)
+            preuves = st.text_area("Preuves (une par ligne)")
+            confirmation = st.checkbox("Je confirme l'enregistrement de ce brouillon")
+            envoyer = st.form_submit_button("Enregistrer le brouillon")
+
+        if envoyer:
+
+            if not confirmation:
+                st.warning("Cochez la case de confirmation.")
+
+            else:
+                resultat = preparer_brouillon(
+                    current_role, equipement, titre, description, preuves
+                )
+
+                if not resultat["ok"]:
+                    st.error(resultat["error"])
+                elif resultat.get("existing"):
+                    st.info(f"Ce ticket existe déjà : {resultat['ticket_id']}")
+                else:
+                    st.success(
+                        f"Brouillon {resultat['ticket_id']} enregistré, "
+                        "en attente de validation."
+                    )
+afficher_panneaux(current_role)
 question = st.chat_input(
     "Posez votre question sur la documentation SAN..."
 )

@@ -5,6 +5,7 @@ description = "Assistant documentaire multimodal SAN"
 requires-python = ">=3.11,<3.13"
 
 dependencies = [
+    "torch",
     "pymupdf>=1.24",
     "pillow>=10",
     "numpy>=1.26",
@@ -54,3 +55,10 @@ norecursedirs = [
     ".pytest_cache",
     "__pycache__"
 ]
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

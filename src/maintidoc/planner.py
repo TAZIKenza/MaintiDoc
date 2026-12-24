@@ -45,7 +45,21 @@ def plan_intent(question: str) -> dict:
             "confidence": "high",
             "equipment_id": None,
         }
+    # Une question SUR le manuel n'est pas une demande d'action.
+    manual_patterns = [
+        r"^comment\b",
+        r"\bquelles? (verifications|informations|preuves)\b",
+        r"\b(manuel|exemple de ticket)\b",
+        r"\binc-\d+\b",
+    ]
 
+    if any(re.search(pattern, text) for pattern in manual_patterns):
+        return {
+            "intent": "doc_question",
+            "confidence": "medium",
+            "equipment_id": extract_equipment_id(question),
+        }
+    
     # Demande de création : elle prépare un brouillon, jamais une approbation.
     ticket_patterns = [
         r"\b(creer|cree|ouvrir|ouvrir un|ouvrir une)\b.*\b(ticket|incident|demande)\b",
@@ -80,7 +94,10 @@ def plan_intent(question: str) -> dict:
         r"\b(antecedents|evenements passes)\b",
     ]
 
-    if any(re.search(pattern, text) for pattern in history_patterns):
+    wants_history = re.search(r"\b(historique|antecedents|evenements passes)\b", text)
+    if any(re.search(pattern, text) for pattern in history_patterns) and (
+        wants_history or extract_equipment_id(question)
+    ):
         return {
             "intent": "equipment_history",
             "confidence": "high",
@@ -94,9 +111,11 @@ def plan_intent(question: str) -> dict:
         "fibre channel", "volume", "disque", "controleur",
         "alarme", "erreur", "configuration", "maintenance",
         "procedure", "diagnostic", "documentation", "disk",
+        "mpio", "hba", "wwpn", "zoning", "alerte", "voyant",
+        "led", "maintidoc", "fabrics", "incident", "panne",
     ]
 
-    if any(term in text for term in technical_terms):
+    if any(re.search(rf"\b{term}s?\b", text) for term in technical_terms):
         return {
             "intent": "doc_question",
             "confidence": "medium",
