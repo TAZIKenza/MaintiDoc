@@ -16,6 +16,8 @@ from .policy import authorize_intent
 from .mcp_client import call_mcp_tool
 from .logging_config import get_logger
 from .monitoring import record_question
+from .documents import list_documents
+from .config import DOC_ID, DOC_REVISION
 
 
 logger = get_logger("agent")
@@ -126,8 +128,19 @@ def analyze_question(state):
 
 
 def retrieve_node(state):
+    registered_documents = list_documents(active_only=True)
 
-    result = hybrid_retrieve(state["query"])
+    # Conserver le manuel SAN principal et ajouter les documents actifs.
+    allowed_documents = {(DOC_ID, DOC_REVISION)}
+    allowed_documents.update(
+        (doc["document_id"], doc["revision"])
+        for doc in registered_documents
+    )
+
+    result = hybrid_retrieve(
+        state["query"],
+        documents=sorted(allowed_documents),
+    )
 
     return {
         "retrieval": result

@@ -42,8 +42,9 @@ def stable_id(document_id, element_id):
     )
 
 
-def load_json(filename):
-    path = EXTRACTED_DIR / filename
+def load_json(filename, extracted_dir=None):
+    base_dir = Path(extracted_dir) if extracted_dir is not None else EXTRACTED_DIR
+    path = base_dir / filename
 
     if not path.exists():
         return []
@@ -144,22 +145,43 @@ def build_table_row_documents(tables):
 
     return row_documents
 
-def ingest(pdf_path=PDF_PATH):
+def ingest(
+    pdf_path=PDF_PATH,
+    document_id=DOC_ID,
+    revision=DOC_REVISION,
+    extracted_dir=None,
+):
     """Extract and synchronize a PDF in Qdrant."""
 
     pdf_path = Path(pdf_path)
+    expected_document_id = document_id
+    expected_revision = revision
 
     if not pdf_path.exists():
         raise FileNotFoundError(
             f"Manuel PDF absent : {pdf_path}"
         )
 
-    # 1. Extract the document.
-    extraction = extract_pdf(pdf_path)
+    if extracted_dir is None:
+        if document_id != DOC_ID or revision != DOC_REVISION:
+            raise ValueError(
+                "Un dossier d'extraction d?di? est obligatoire "
+                "pour un nouveau document."
+            )
+        output_dir = EXTRACTED_DIR
+        extraction = extract_pdf(pdf_path)
+    else:
+        output_dir = Path(extracted_dir)
+        extraction = extract_pdf(
+            pdf_path,
+            document_id=expected_document_id,
+            revision=expected_revision,
+            output_dir=output_dir,
+        )
 
-    texts = load_json("texts.json")
-    tables = load_json("tables.json")
-    images = load_json("images.json")
+    texts = load_json("texts.json", output_dir)
+    tables = load_json("tables.json", output_dir)
+    images = load_json("images.json", output_dir)
 
     text_documents = [
         item
@@ -195,10 +217,9 @@ def ingest(pdf_path=PDF_PATH):
 
     document_id = next(iter(document_ids))
 
-    if document_id != DOC_ID:
+    if document_id != expected_document_id:
         raise ValueError(
-            "L'identifiant du document ne correspond pas "
-            "à la configuration active."
+            "L'identifiant du document ne correspond pas ? la configuration active."
         )
 
     # Validation de la révision documentaire.
@@ -215,10 +236,9 @@ def ingest(pdf_path=PDF_PATH):
 
     revision = next(iter(revisions))
 
-    if revision != DOC_REVISION:
+    if revision != expected_revision:
         raise ValueError(
-            "La révision du document ne correspond pas "
-            "à la configuration active."
+            "La révision du document ne correspond pas à la configuration active."
         )
 
     # Validation des métadonnées des images.

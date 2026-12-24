@@ -15,6 +15,9 @@ from maintidoc.auth import (
 )
 from maintidoc.logging_config import get_logger
 from maintidoc.monitoring import get_metrics, check_services
+from uuid import uuid4
+from maintidoc.documents import list_documents, register_document
+from maintidoc.ingestion import ingest
 
 
 logger = get_logger("streamlit")
@@ -278,6 +281,126 @@ if "history" not in st.session_state:
 
 if "pending_question" not in st.session_state:
     st.session_state.pending_question = None
+
+
+
+# ============================================================
+# GESTION DES DOCUMENTS
+# ============================================================
+
+if current_role == "admin":
+
+    st.header("Gestion des documents")
+
+    with st.expander("Importer un nouveau document PDF", expanded=False):
+
+        with st.form("document_upload_form", clear_on_submit=True):
+
+            uploaded_file = st.file_uploader(
+                "S?lectionner un fichier PDF",
+                type=["pdf"],
+            )
+
+            revision = st.text_input(
+                "R?vision du document",
+                value="1.0",
+                max_chars=30,
+            )
+
+            upload_submitted = st.form_submit_button(
+                "Importer et indexer",
+                use_container_width=True,
+            )
+
+        if upload_submitted:
+
+            if uploaded_file is None:
+                st.error("Veuillez s?lectionner un fichier PDF.")
+
+            elif not revision.strip():
+                st.error("La r?vision est obligatoire.")
+
+            elif not uploaded_file.getvalue().startswith(b"%PDF-"):
+                st.error("Le fichier s?lectionn? n'est pas un PDF valide.")
+
+            else:
+                document_id = f"DOC-{uuid4().hex[:12].upper()}"
+                original_name = Path(uploaded_file.name).name
+                safe_name = "".join(
+                    char if char.isalnum() or char in "._-" else "_"
+                    for char in original_name
+                )
+
+                uploads_dir = ROOT / "data" / "uploads"
+                extracted_dir = ROOT / "data" / "extracted" / document_id
+                pdf_path = uploads_dir / f"{document_id}_{safe_name}"
+
+                try:
+                    uploads_dir.mkdir(parents=True, exist_ok=True)
+                    extracted_dir.mkdir(parents=True, exist_ok=True)
+
+                    with pdf_path.open("xb") as pdf_file:
+                        pdf_file.write(uploaded_file.getvalue())
+
+                    with st.spinner(
+                        "Extraction et indexation du document dans Qdrant..."
+                    ):
+                        result = ingest(
+                            pdf_path=pdf_path,
+                            document_id=document_id,
+                            revision=revision.strip(),
+                            extracted_dir=extracted_dir,
+                        )
+
+                    register_document(
+                        document_id=document_id,
+                        filename=original_name,
+                        revision=revision.strip(),
+                        pdf_path=pdf_path.relative_to(ROOT).as_posix(),
+                        extracted_dir=extracted_dir.relative_to(ROOT).as_posix(),
+                        uploaded_by=st.session_state.auth_username,
+                    )
+
+                    st.success(
+                        f"Document {document_id} import? et index? avec succ?s."
+                    )
+                    st.json(result)
+                    st.rerun()
+
+                except Exception:
+                    logger.exception("Document upload or ingestion failed.")
+                    st.error(
+                        "L'import ou l'indexation a ?chou?. "
+                        "Le document n'a pas ?t? ajout? au registre actif. "
+                        "Consultez les journaux pour le diagnostic."
+                    )
+
+    st.subheader("Documents enregistr?s")
+
+    try:
+        registered_documents = list_documents(active_only=True)
+
+        if registered_documents:
+            st.dataframe(
+                [
+                    {
+                        "Identifiant": doc["document_id"],
+                        "Nom": doc["filename"],
+                        "R?vision": doc["revision"],
+                        "Import? par": doc["uploaded_by"],
+                        "Date": doc["created_at"],
+                    }
+                    for doc in registered_documents
+                ],
+                use_container_width=True,
+                hide_index=True,
+            )
+        else:
+            st.info("Aucun document suppl?mentaire enregistr?.")
+
+    except Exception:
+        logger.exception("Unable to list registered documents.")
+        st.error("Impossible de consulter le registre des documents.")
 
 
 question = st.chat_input(

@@ -176,7 +176,7 @@ def test_ask_propagates_ollama_error_through_graph(monkeypatch):
     monkeypatch.setattr(
         agent,
         "hybrid_retrieve",
-        lambda query: {
+        lambda query, **kwargs: {
             "text_hits": evidence,
             "image_hits": [],
             "ranked_pages": [],
@@ -218,7 +218,7 @@ def test_ask_propagates_ollama_error_through_graph(monkeypatch):
 def test_ask_rewrites_then_clarifies_without_reliable_evidence(monkeypatch):
     calls = []
 
-    def fake_retrieval(query):
+    def fake_retrieval(query, **kwargs):
         calls.append(query)
         return {
             "text_hits": [
